@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garbage Reporting Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Report Garbage</h2>
+    
+    <!-- added 'novalidate' so hidden fields never silently freeze the button -->
+    <form id="garbageForm" novalidate>
+        <div class="camera-section">
+            <label>Garbage Photo</label>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;">
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('cameraInput').click()">📸 Open Mobile Camera</button>
+            <img id="preview" alt="Garbage Preview">
+        </div>
+
+        <div class="form-group">
+            <label>Location Coordinates</label>
+            <input type="text" id="coordinates" placeholder="Fetching GPS coordinates..." readonly>
+            <div id="locationStatus" class="status">Requesting location permissions...</div>
+        </div>
+
+        <div class="form-group">
+            <label>Type of Garbage</label>
+            <input type="text" id="garbageType" placeholder="e.g., Plastic, Organic, Electronic">
+        </div>
+
+        <div class="form-group">
+            <label>Additional Notes / Landmark</label>
+            <textarea id="notes" placeholder="Provide extra details for agents..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">🚀 Upload Report</button>
+    </form>
+
+    <div class="agent-dashboard">
+        <h3>👷 Agent View (Active Complaints)</h3>
+        <button type="button" class="btn btn-danger" id="clearData">🗑️ Clear All Saved Data</button>
+        <div id="reportList">
+            <p style="text-align: center; color: #777;">No garbage reports uploaded yet.</p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
